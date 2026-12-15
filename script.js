@@ -296,7 +296,9 @@
     const cy = 445;
     const r = 186;
     try {
-      const photo = await loadImage("assets/owner-photo.jpg");
+      const photoSrc =
+        window.PARAS_CARD_ASSETS?.photo || "assets/owner-photo.jpg";
+      const photo = await loadImage(photoSrc);
       ctx.save();
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -397,7 +399,9 @@
     ctx.stroke();
 
     try {
-      const logo = await loadImage("assets/paras-logo-circle.jpg");
+      const logoSrc =
+        window.PARAS_CARD_ASSETS?.logo || "assets/paras-logo-circle.jpg";
+      const logo = await loadImage(logoSrc);
       const lr = 78;
       const lx = bx + 115;
       const ly = by + bh / 2;
@@ -452,9 +456,8 @@
       link.click();
       link.remove();
       showToast("Visiting card downloaded!");
-    } catch {
-      // Fallback if opened via file:// where local canvas export is restricted
-      window.location.href = "visiting-card.html";
+    } catch (err) {
+      showToast("Unable to export image on this browser.");
     }
   }
 
