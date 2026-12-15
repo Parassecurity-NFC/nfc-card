@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visiting Card | Paras Security Systems</title>
+    <link rel="icon" type="image/jpeg" href="assets/paras-logo-circle.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #e8eef6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 16px;
+        gap: 20px;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+
+      .tool-btn {
+        border: none;
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        text-decoration: none;
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      .tool-btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-navy {
+        background: #0d305c;
+        color: #ffffff;
+        box-shadow: 0 6px 18px rgba(13, 48, 92, 0.22);
+      }
+
+      .btn-gold {
+        background: #fbb209;
+        color: #071e3d;
+        box-shadow: 0 6px 18px rgba(251, 178, 9, 0.3);
+      }
+
+      .btn-light {
+        background: #ffffff;
+        color: #0d305c;
+        border: 1px solid rgba(13, 48, 92, 0.15);
+      }
+
+      /* Card Stage */
+      .card-scroll-wrap {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        overflow-x: auto;
+        padding: 6px 0;
+      }
+
+      .visiting-card {
+        position: relative;
+        width: 1000px;
+        min-width: 1000px;
+        height: 570px;
+        background:
+          repeating-linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.018) 0px,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px,
+            transparent 28px
+          ),
+          radial-gradient(circle at 20% 20%, #143b6d 0%, #0b264b 55%, #071b36 100%);
+        border-radius: 6px;
+        padding: 20px;
+        box-shadow: 0 26px 55px rgba(7, 27, 54, 0.35);
+        color: #ffffff;
+        overflow: hidden;
+      }
+
+      /* Inner Gold Frame + Corner Accents */
+      .card-frame {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border: 2px solid #fbb209;
+        padding: 32px 42px;
+        display: grid;
+        grid-template-columns: 225px 1fr 200px;
+        gap: 34px;
+        align-items: center;
+      }
+
+      .corner {
+        position: absolute;
+        width: 0;
+        height: 0;
+        z-index: 2;
+      }
+
+      .corner.tl {
+        top: 0;
+        left: 0;
+        border-top: 22px solid #fbb209;
+        border-right: 22px solid transparent;
+      }
+
+      .corner.tr {
+        top: 0;
+        right: 0;
+        border-top: 22px solid #fbb209;
+        border-left: 22px solid transparent;
+      }
+
+      .corner.bl {
+        bottom: 0;
+        left: 0;
+        border-bottom: 22px solid #fbb209;
+        border-right: 22px solid transparent;
+      }
+
+      .corner.br {
+        bottom: 0;
+        right: 0;
+        border-bottom: 22px solid #fbb209;
+        border-left: 22px solid transparent;
+      }
+
+      /* Left Column */
+      .col-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .photo-ring {
+        width: 192px;
+        height: 192px;
+        border-radius: 50%;
+        border: 4px solid #fbb209;
+        overflow: hidden;
+        background: #0d305c;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+        margin-bottom: 18px;
+      }
+
+      .photo-ring img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 18%;
+        display: block;
+      }
+
+      .left-name {
+        font-size: 1.32rem;
+        font-weight: 800;
+        color: #ffffff;
+        line-height: 1.2;
+        margin-bottom: 10px;
+      }
+
+      .left-pill {
+        display: inline-block;
+        background: #fbb209;
+        color: #071b36;
+        font-size: 0.78rem;
+        font-weight: 800;
+        padding: 7px 18px;
+        border-radius: 999px;
+        letter-spacing: 0.01em;
+      }
+
+      /* Center Column */
+      .col-center {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .kicker {
+        color: #fbb209;
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+      }
+
+      .tagline {
+        color: #cbd5e1;
+        font-size: 0.84rem;
+        font-style: italic;
+        margin-bottom: 10px;
+      }
+
+      .main-heading {
+        font-size: 2.15rem;
+        font-weight: 800;
+        color: #ffffff;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        margin-bottom: 6px;
+      }
+
+      .sub-role {
+        font-size: 0.96rem;
+        font-weight: 600;
+        color: #e2e8f0;
+        margin-bottom: 14px;
+      }
+
+      .gold-divider {
+        height: 2px;
+        width: 100%;
+        background: linear-gradient(90deg, #fbb209 0%, rgba(251, 178, 9, 0.08) 95%);
+        margin-bottom: 16px;
+      }
+
+      .info-list {
+        list-style: none;
+        display: grid;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .info-list li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.96rem;
+        font-weight: 600;
+        color: #f8fafc;
+      }
+
+      .info-list li::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #fbb209;
+        flex-shrink: 0;
+      }
+
+      .logo-badge-box {
+        background: #ffffff;
+        border: 2px solid #fbb209;
+        border-radius: 14px;
+        height: 112px;
+        width: 100%;
+        max-width: 390px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 10px 20px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      }
+
+      .logo-badge-box img {
+        height: 88px;
+        width: 88px;
+        border-radius: 50%;
+        object-fit: contain;
+        display: block;
+      }
+
+      .logo-badge-text {
+        color: #0b264b;
+        text-align: left;
+      }
+
+      .logo-badge-text strong {
+        display: block;
+        font-size: 1.05rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+
+      .logo-badge-text span {
+        display: block;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: #b47b00;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      /* Right Column */
+      .col-right {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .qr-box {
+        background: #ffffff;
+        padding: 14px;
+        border-radius: 16px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+        margin-bottom: 14px;
+      }
+
+      .qr-label {
+        color: #fbb209;
+        font-size: 0.86rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 3px;
+      }
+
+      .qr-domain {
+        color: #cbd5e1;
+        font-size: 0.82rem;
+        font-weight: 500;
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+          padding: 0;
+        }
+        .toolbar {
+          display: none;
+        }
+        .visiting-card {
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <a href="index.html" class="tool-btn btn-light">
+        <i class="ri-arrow-left-line"></i> Back to Mini Portfolio
+      </a>
+      <button type="button" id="btnDownloadPng" class="tool-btn btn-gold">
+        <i class="ri-download-2-fill"></i> Download Card (PNG)
+      </button>
+      <button type="button" onclick="window.print()" class="tool-btn btn-navy">
+        <i class="ri-printer-fill"></i> Print / Save PDF
+      </button>
+    </div>
+
+    <div class="card-scroll-wrap">
+      <article class="visiting-card" id="visitingCard">
+        <div class="card-frame">
+          <span class="corner tl"></span>
+          <span class="corner tr"></span>
+          <span class="corner bl"></span>
+          <span class="corner br"></span>
+
+          <!-- Left Column -->
+          <div class="col-left">
+            <div class="photo-ring">
+              <img src="assets/owner-photo.jpg" alt="Paras Security Systems" />
+            </div>
+            <div class="left-name">Paras Security<br />Systems</div>
+            <span class="left-pill">Smart Security Experts</span>
+          </div>
+
+          <!-- Center Column -->
+          <div class="col-center">
+            <div class="kicker">PARAS SECURITY SYSTEMS &bull; 25+ YEARS TRUST</div>
+            <div class="tagline">
+              &ldquo;Smarter Surveillance and Automation for Every Corner of Your Property.&rdquo;
+            </div>
+            <h1 class="main-heading">Paras Security Systems</h1>
+            <div class="sub-role">
+              CCTV &bull; Fire Alarms &bull; Access Control &bull; Smart Home (25+ Yrs Exp)
+            </div>
+            <div class="gold-divider"></div>
+
+            <ul class="info-list">
+              <li>+91 98219 80899</li>
+              <li>parassecuritysystems@gmail.com</li>
+              <li>https://parassecurity.in/</li>
+              <li>Vile Parle (East), Mumbai 400057, India</li>
+            </ul>
+
+            <div class="logo-badge-box">
+              <img src="assets/paras-logo-circle.jpg" alt="Paras Security Systems Logo" />
+              <div class="logo-badge-text">
+                <strong>PARAS SECURITY</strong>
+                <span>Surveillance &amp; Service</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="col-right">
+            <div class="qr-box">
+              <div id="cardQr"></div>
+            </div>
+            <div class="qr-label">SCAN TO CONNECT</div>
+            <div class="qr-domain">parassecurity.in</div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script>
+      const qrTarget = "https://parassecurity.in/index.html";
+      const qrHolder = document.getElementById("cardQr");
+      if (qrHolder && typeof QRCode !== "undefined") {
+        new QRCode(qrHolder, {
+          text: qrTarget,
+          width: 148,
+          height: 148,
+          colorDark: "#0D305C",
+          colorLight: "#FFFFFF",
+          correctLevel: QRCode.CorrectLevel.M,
+        });
+      }
+
+      document.getElementById("btnDownloadPng")?.addEventListener("click", async () => {
+        const card = document.getElementById("visitingCard");
+        if (!card || typeof html2canvas === "undefined") {
+          window.print();
+          return;
+        }
+        try {
+          const canvas = await html2canvas(card, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: null,
+          });
+          const link = document.createElement("a");
+          link.download = "Paras_Security_Visiting_Card.png";
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+        } catch (err) {
+          alert("Direct PNG export requires running via a web server. Opening Print / Save PDF instead.");
+          window.print();
+        }
+      });
+    </script>
+  </body>
+</html>
