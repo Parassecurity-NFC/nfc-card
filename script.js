@@ -215,4 +215,250 @@
       "noopener,noreferrer"
     );
   });
+
+  // 1-Click Visiting Card PNG Generator & Download
+  function loadImage(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  async function downloadVisitingCard() {
+    showToast("Generating visiting card...");
+    const W = 2000;
+    const H = 1140;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+
+    // Navy radial background
+    const bgGrad = ctx.createRadialGradient(400, 220, 60, 1000, 570, 1450);
+    bgGrad.addColorStop(0, "#143B6D");
+    bgGrad.addColorStop(0.55, "#0B264B");
+    bgGrad.addColorStop(1, "#071B36");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle diagonal pinstripes
+    ctx.save();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.025)";
+    ctx.lineWidth = 2;
+    for (let i = -H; i < W + H; i += 56) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i + H, H);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Gold inner frame
+    const pad = 40;
+    const fw = W - pad * 2;
+    const fh = H - pad * 2;
+    ctx.strokeStyle = "#FBB209";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(pad, pad, fw, fh);
+
+    // 4 gold corner triangles
+    const tri = 44;
+    ctx.fillStyle = "#FBB209";
+    const corners = [
+      [[pad, pad], [pad + tri, pad], [pad, pad + tri]],
+      [[W - pad, pad], [W - pad - tri, pad], [W - pad, pad + tri]],
+      [[pad, H - pad], [pad + tri, H - pad], [pad, H - pad - tri]],
+      [[W - pad, H - pad], [W - pad - tri, H - pad], [W - pad, H - pad - tri]],
+    ];
+    corners.forEach((pts) => {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      ctx.lineTo(pts[1][0], pts[1][1]);
+      ctx.lineTo(pts[2][0], pts[2][1]);
+      ctx.closePath();
+      ctx.fill();
+    });
+
+    // Left column: circular portrait
+    const cx = 310;
+    const cy = 445;
+    const r = 186;
+    try {
+      const photo = await loadImage("assets/owner-photo.jpg");
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+
+      const scale = Math.max((r * 2) / photo.width, (r * 2) / photo.height);
+      const dw = photo.width * scale;
+      const dh = photo.height * scale;
+      const dx = cx - dw / 2;
+      const dy = cy - dh * 0.24;
+      ctx.drawImage(photo, dx, dy, dw, dh);
+      ctx.restore();
+    } catch {
+      ctx.fillStyle = "#0D305C";
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.strokeStyle = "#FBB209";
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Left name + pill
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "800 44px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("Paras Security", cx, 695);
+    ctx.fillText("Systems", cx, 748);
+
+    const pillW = 350;
+    const pillH = 62;
+    roundRectPath(ctx, cx - pillW / 2, 780, pillW, pillH, 31);
+    ctx.fillStyle = "#FBB209";
+    ctx.fill();
+    ctx.fillStyle = "#071B36";
+    ctx.font = "800 26px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("Smart Security Experts", cx, 820);
+
+    // Center column
+    const mx = 610;
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#FBB209";
+    ctx.font = "800 26px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("PARAS SECURITY SYSTEMS  •  25+ YEARS TRUST", mx, 220);
+
+    ctx.fillStyle = "#CBD5E1";
+    ctx.font = "italic 26px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("“Smarter Surveillance & Automation for Every Corner of Your Property.”", mx, 266);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "800 68px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("Paras Security Systems", mx, 354);
+
+    ctx.fillStyle = "#E2E8F0";
+    ctx.font = "600 29px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("CCTV  •  Fire Alarms  •  Access Control  •  Smart Home (25+ Yrs Exp)", mx, 408);
+
+    // Gold divider
+    const divGrad = ctx.createLinearGradient(mx, 0, mx + 820, 0);
+    divGrad.addColorStop(0, "#FBB209");
+    divGrad.addColorStop(1, "rgba(251, 178, 9, 0.08)");
+    ctx.fillStyle = divGrad;
+    ctx.fillRect(mx, 442, 820, 4);
+
+    // Contact bullets
+    const details = [
+      BUSINESS.phoneDisplay,
+      BUSINESS.email,
+      "https://parassecurity.in/",
+      "Vile Parle (East), Mumbai 400057, India",
+    ];
+    details.forEach((line, idx) => {
+      const y = 515 + idx * 62;
+      ctx.fillStyle = "#FBB209";
+      ctx.beginPath();
+      ctx.arc(mx + 10, y - 10, 9, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#F8FAFC";
+      ctx.font = "600 31px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(line, mx + 38, y);
+    });
+
+    // Bottom center white logo badge
+    const bx = mx;
+    const by = 780;
+    const bw = 720;
+    const bh = 210;
+    roundRectPath(ctx, bx, by, bw, bh, 28);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+    ctx.strokeStyle = "#FBB209";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    try {
+      const logo = await loadImage("assets/paras-logo-circle.jpg");
+      const lr = 78;
+      const lx = bx + 115;
+      const ly = by + bh / 2;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(lx, ly, lr, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(logo, lx - lr, ly - lr, lr * 2, lr * 2);
+      ctx.restore();
+    } catch {
+      // ignore if logo fails to load
+    }
+
+    ctx.fillStyle = "#0B264B";
+    ctx.font = "800 36px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("PARAS SECURITY", bx + 225, by + 98);
+    ctx.fillStyle = "#B47B00";
+    ctx.font = "700 24px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("SURVEILLANCE & SERVICE", bx + 225, by + 138);
+
+    // Right column: QR box
+    const qx = 1545;
+    const qy = 330;
+    const qs = 320;
+    roundRectPath(ctx, qx, qy, qs, qs, 28);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+
+    const qrCanvas = qrContainer?.querySelector("canvas");
+    const qrImg = qrContainer?.querySelector("img");
+    if (qrCanvas) {
+      ctx.drawImage(qrCanvas, qx + 26, qy + 26, qs - 52, qs - 52);
+    } else if (qrImg) {
+      ctx.drawImage(qrImg, qx + 26, qy + 26, qs - 52, qs - 52);
+    }
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#FBB209";
+    ctx.font = "800 28px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("SCAN TO CONNECT", qx + qs / 2, qy + qs + 55);
+    ctx.fillStyle = "#CBD5E1";
+    ctx.font = "500 26px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("parassecurity.in", qx + qs / 2, qy + qs + 96);
+
+    // Export PNG and trigger download
+    try {
+      const dataUrl = canvas.toDataURL("image/png");
+      const link = document.createElement("a");
+      link.href = dataUrl;
+      link.download = "Paras_Security_Visiting_Card.png";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast("Visiting card downloaded!");
+    } catch {
+      // Fallback if opened via file:// where local canvas export is restricted
+      window.location.href = "visiting-card.html";
+    }
+  }
+
+  document
+    .getElementById("btnDownloadVisitingCard")
+    ?.addEventListener("click", downloadVisitingCard);
 })();
