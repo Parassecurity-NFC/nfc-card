@@ -5,6 +5,7 @@
     phoneDisplay: "+91 98219 80899",
     email: "parassecuritysystems@gmail.com",
     website: "https://parassecurity.in/index.html",
+    cardUrl: "https://yashpanchal089.github.io/cctv/",
     address: "Vile Parle (East), Mumbai 400057, Maharashtra, India",
     waNumber: "919821980899",
   };
@@ -111,11 +112,8 @@
     }
   });
 
-  // Share card
-  const shareUrl =
-    window.location.protocol === "file:"
-      ? BUSINESS.website
-      : window.location.href;
+  // Share card & QR target
+  const shareUrl = BUSINESS.cardUrl;
 
   document.getElementById("btnShareCard")?.addEventListener("click", async () => {
     const shareData = {
@@ -443,8 +441,8 @@
     ctx.font = "800 28px 'Plus Jakarta Sans', sans-serif";
     ctx.fillText("SCAN TO CONNECT", qx + qs / 2, qy + qs + 55);
     ctx.fillStyle = "#CBD5E1";
-    ctx.font = "500 26px 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText("parassecurity.in", qx + qs / 2, qy + qs + 96);
+    ctx.font = "500 22px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("yashpanchal089.github.io/cctv", qx + qs / 2, qy + qs + 94);
 
     // Export PNG and trigger download
     try {
