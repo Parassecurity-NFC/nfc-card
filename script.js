@@ -161,32 +161,13 @@
     showToast("Opening WhatsApp with your quote request...");
   });
 
-  // QR Code generation
-  const qrContainer = document.getElementById("qrcode");
+  // QR Code display & download
   const qrUrlDisplay = document.getElementById("qrUrlDisplay");
   if (qrUrlDisplay) qrUrlDisplay.textContent = shareUrl;
 
-  if (qrContainer && typeof QRCode !== "undefined") {
-    new QRCode(qrContainer, {
-      text: shareUrl,
-      width: 176,
-      height: 176,
-      colorDark: "#0D305C",
-      colorLight: "#FFFFFF",
-      correctLevel: QRCode.CorrectLevel.M,
-    });
-  }
-
   // Download QR image
   document.getElementById("btnDownloadQr")?.addEventListener("click", () => {
-    if (!qrContainer) return;
-    const canvas = qrContainer.querySelector("canvas");
-    const img = qrContainer.querySelector("img");
-    const dataUrl = canvas ? canvas.toDataURL("image/png") : img?.src;
-    if (!dataUrl) {
-      showToast("QR code is still loading...");
-      return;
-    }
+    const dataUrl = window.PARAS_CARD_ASSETS?.qr || "assets/qr-cctv.png";
     const link = document.createElement("a");
     link.href = dataUrl;
     link.download = "Paras_Security_Systems_QR.png";
@@ -428,12 +409,12 @@
     ctx.fillStyle = "#FFFFFF";
     ctx.fill();
 
-    const qrCanvas = qrContainer?.querySelector("canvas");
-    const qrImg = qrContainer?.querySelector("img");
-    if (qrCanvas) {
-      ctx.drawImage(qrCanvas, qx + 26, qy + 26, qs - 52, qs - 52);
-    } else if (qrImg) {
-      ctx.drawImage(qrImg, qx + 26, qy + 26, qs - 52, qs - 52);
+    try {
+      const qrSrc = window.PARAS_CARD_ASSETS?.qr || "assets/qr-cctv.png";
+      const qrImg = await loadImage(qrSrc);
+      ctx.drawImage(qrImg, qx + 20, qy + 20, qs - 40, qs - 40);
+    } catch {
+      // ignore if QR fails to load
     }
 
     ctx.textAlign = "center";

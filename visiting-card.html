@@ -423,7 +423,15 @@
           <!-- Right Column -->
           <div class="col-right">
             <div class="qr-box">
-              <div id="cardQr"></div>
+              <div id="cardQr">
+                <img
+                  src="assets/qr-cctv.png"
+                  alt="QR Code for https://yashpanchal089.github.io/cctv/"
+                  width="148"
+                  height="148"
+                  style="display: block;"
+                />
+              </div>
             </div>
             <div class="qr-label">SCAN TO CONNECT</div>
             <div class="qr-domain">yashpanchal089.github.io/cctv</div>
@@ -435,19 +443,6 @@
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <script>
-      const qrTarget = "https://yashpanchal089.github.io/cctv/";
-      const qrHolder = document.getElementById("cardQr");
-      if (qrHolder && typeof QRCode !== "undefined") {
-        new QRCode(qrHolder, {
-          text: qrTarget,
-          width: 148,
-          height: 148,
-          colorDark: "#0D305C",
-          colorLight: "#FFFFFF",
-          correctLevel: QRCode.CorrectLevel.M,
-        });
-      }
-
       document.getElementById("btnDownloadPng")?.addEventListener("click", async () => {
         const card = document.getElementById("visitingCard");
         if (!card || typeof html2canvas === "undefined") {
