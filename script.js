@@ -196,12 +196,15 @@
   });
 
   // Forward via WhatsApp
-  document.getElementById("btnForwardWa")?.addEventListener("click", () => {
-    const input = document.getElementById("forwardPhone");
-    const digits = (input?.value || "").replace(/\D/g, "");
+  const forwardPhoneInput = document.getElementById("forwardPhone");
+  function forwardCardOnWhatsApp() {
+    let digits = (forwardPhoneInput?.value || "").replace(/\D/g, "");
+    if (digits.length === 11 && digits.startsWith("0")) {
+      digits = digits.slice(1);
+    }
     if (digits.length < 10) {
       showToast("Please enter a valid 10-digit number");
-      input?.focus();
+      forwardPhoneInput?.focus();
       return;
     }
     const target = digits.length === 10 ? `91${digits}` : digits;
@@ -210,6 +213,16 @@
       "_blank",
       "noopener,noreferrer"
     );
+  }
+
+  document
+    .getElementById("btnForwardWa")
+    ?.addEventListener("click", forwardCardOnWhatsApp);
+  forwardPhoneInput?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      forwardCardOnWhatsApp();
+    }
   });
 
   // 1-Click Visiting Card PNG Generator & Download
