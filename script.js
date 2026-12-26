@@ -115,21 +115,20 @@
   // Share card & QR target
   const shareUrl = BUSINESS.cardUrl;
   const shareMessage = [
-    "🛡️ *Paras Security Systems - Digital Business Card*",
-    "Smart Security & Surveillance | 25+ Years Experience",
+    "🛡️ Paras Security Systems - Digital Business Card",
+    "Smart Security & Surveillance | Mandar Mahatre",
     "Smarter Surveillance & Automation for Every Corner of Your Property.",
     "",
-    "✨ *Our Core Solutions:*",
+    "✨ Our Core Solutions:",
     "* CCTV Surveillance (HD/IP Cameras, Night Vision & Repairs)",
     "* Fire Detection & Life Safety Systems",
     "* Access Control, Door & Multi-Apartment Automation",
     "* Smart Home, Solar Systems & EPABX Communication",
     "",
-    "📍 *Location:* Vile Parle (East), Mumbai 400057",
-    `📞 *Contact:* ${BUSINESS.phoneDisplay}`,
-    "🌐 *Website:* www.parassecurity.in",
+    "📍 Location: Vile Parle (East), Mumbai 400057",
+    `📞 Contact: ${BUSINESS.phoneDisplay}`,
     "",
-    "👉 *Tap link to view full card & save contact:*",
+    "👉 Tap link to view full card & save contact:",
     shareUrl,
   ].join("\n");
 
@@ -209,7 +208,7 @@
     }
     const target = digits.length === 10 ? `91${digits}` : digits;
     window.open(
-      `https://wa.me/${target}?text=${encodeURIComponent(shareMessage)}`,
+      `https://api.whatsapp.com/send?phone=${target}&text=${encodeURIComponent(shareMessage)}`,
       "_blank",
       "noopener,noreferrer"
     );
