@@ -420,10 +420,7 @@
     ctx.textAlign = "center";
     ctx.fillStyle = "#FBB209";
     ctx.font = "800 28px 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText("SCAN TO CONNECT", qx + qs / 2, qy + qs + 55);
-    ctx.fillStyle = "#CBD5E1";
-    ctx.font = "500 24px 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText("www.parassecurity.in", qx + qs / 2, qy + qs + 94);
+    ctx.fillText("SCAN TO CONNECT", qx + qs / 2, qy + qs + 62);
 
     // Export PNG and trigger download
     try {
