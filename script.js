@@ -114,11 +114,29 @@
 
   // Share card & QR target
   const shareUrl = BUSINESS.cardUrl;
+  const shareMessage = [
+    "🛡️ *Paras Security Systems - Digital Business Card*",
+    "Smart Security & Surveillance | 25+ Years Experience",
+    "Smarter Surveillance & Automation for Every Corner of Your Property.",
+    "",
+    "✨ *Our Core Solutions:*",
+    "* CCTV Surveillance (HD/IP Cameras, Night Vision & Repairs)",
+    "* Fire Detection & Life Safety Systems",
+    "* Access Control, Door & Multi-Apartment Automation",
+    "* Smart Home, Solar Systems & EPABX Communication",
+    "",
+    "📍 *Location:* Vile Parle (East), Mumbai 400057",
+    `📞 *Contact:* ${BUSINESS.phoneDisplay}`,
+    "🌐 *Website:* www.parassecurity.in",
+    "",
+    "👉 *Tap link to view full card & save contact:*",
+    shareUrl,
+  ].join("\n");
 
   document.getElementById("btnShareCard")?.addEventListener("click", async () => {
     const shareData = {
       title: BUSINESS.name,
-      text: "Check out Paras Security Systems — Smart Surveillance, Fire Detection & Automation in Mumbai.",
+      text: shareMessage,
       url: shareUrl,
     };
 
@@ -187,9 +205,8 @@
       return;
     }
     const target = digits.length === 10 ? `91${digits}` : digits;
-    const text = `Here is the digital card for *Paras Security Systems* (CCTV, Fire Alarms, Access Control & Smart Security in Mumbai):\n${shareUrl}\nCall: ${BUSINESS.phoneDisplay}`;
     window.open(
-      `https://wa.me/${target}?text=${encodeURIComponent(text)}`,
+      `https://wa.me/${target}?text=${encodeURIComponent(shareMessage)}`,
       "_blank",
       "noopener,noreferrer"
     );
