@@ -5,7 +5,7 @@
     phoneDisplay: "+91 98219 80899",
     email: "parassecuritysystems@gmail.com",
     website: "https://parassecurity.in/index.html",
-    cardUrl: "https://yashpanchal089.github.io/cctv/",
+    cardUrl: "https://card.parassecurity.in/",
     address: "Vile Parle (East), Mumbai 400057, Maharashtra, India",
     waNumber: "919821980899",
   };
@@ -350,7 +350,7 @@
     const details = [
       BUSINESS.phoneDisplay,
       BUSINESS.email,
-      "https://parassecurity.in/",
+      "www.parassecurity.in",
       "Vile Parle (East), Mumbai 400057, India",
     ];
     details.forEach((line, idx) => {
@@ -422,8 +422,8 @@
     ctx.font = "800 28px 'Plus Jakarta Sans', sans-serif";
     ctx.fillText("SCAN TO CONNECT", qx + qs / 2, qy + qs + 55);
     ctx.fillStyle = "#CBD5E1";
-    ctx.font = "500 22px 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText("yashpanchal089.github.io/cctv", qx + qs / 2, qy + qs + 94);
+    ctx.font = "500 24px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("www.parassecurity.in", qx + qs / 2, qy + qs + 94);
 
     // Export PNG and trigger download
     try {

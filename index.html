@@ -169,9 +169,9 @@
           class="tab-btn active"
           role="tab"
           aria-selected="true"
-          data-tab="services"
+          data-tab="qr"
         >
-          <i class="ri-shield-keyhole-line"></i> Services
+          <i class="ri-qr-code-line"></i> QR &amp; Share
         </button>
         <button
           type="button"
@@ -187,18 +187,18 @@
           class="tab-btn"
           role="tab"
           aria-selected="false"
-          data-tab="quote"
+          data-tab="services"
         >
-          <i class="ri-chat-quote-line"></i> Quote
+          <i class="ri-shield-keyhole-line"></i> Services
         </button>
         <button
           type="button"
           class="tab-btn"
           role="tab"
           aria-selected="false"
-          data-tab="qr"
+          data-tab="quote"
         >
-          <i class="ri-qr-code-line"></i> QR &amp; Share
+          <i class="ri-chat-quote-line"></i> Quote
         </button>
       </div>
 
@@ -301,7 +301,7 @@
       </section>
 
       <!-- TAB 2: SERVICES -->
-      <section id="tab-services" class="tab-panel active" role="tabpanel">
+      <section id="tab-services" class="tab-panel" role="tabpanel" hidden>
         <h2 class="tab-section-title">Our Security Solutions</h2>
         <p class="tab-section-desc">
           Tap any service below to explore what we install, configure, and maintain
@@ -533,7 +533,7 @@
       </section>
 
       <!-- TAB 4: QR & SHARE -->
-      <section id="tab-qr" class="tab-panel" role="tabpanel" hidden>
+      <section id="tab-qr" class="tab-panel active" role="tabpanel">
         <div class="qr-card-container">
           <h2 class="tab-section-title">Scan &amp; Connect Instantly</h2>
           <p class="tab-section-desc">
@@ -544,7 +544,7 @@
             <div id="qrcode" aria-label="QR Code for Paras Security Systems">
               <img
                 src="assets/qr-cctv.png"
-                alt="QR Code for https://yashpanchal089.github.io/cctv/"
+                alt="QR Code for https://card.parassecurity.in/"
                 width="184"
                 height="184"
                 style="display: block; border-radius: 6px;"
@@ -555,7 +555,7 @@
           <p class="qr-scan-guide">
             <i class="ri-smartphone-line"></i> Scan to view services &amp; save contact
           </p>
-          <p class="qr-url-text" id="qrUrlDisplay">https://yashpanchal089.github.io/cctv/</p>
+          <p class="qr-url-text" id="qrUrlDisplay">https://card.parassecurity.in/</p>
 
           <div class="qr-actions-row">
             <button type="button" id="btnDownloadQr" class="btn-qr-action">
